@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Token desain mengikuti DESIGN.md (gaya Apple): satu warna aksen biru,
+  permukaan putih / parchment / hampir hitam, tanpa gradien dan tanpa bayangan di chrome.
+  Skala zinc milik Tailwind dipetakan ulang ke abu-abu Apple supaya semua
+  komponen lama ikut berubah tanpa disentuh satu per satu.
+*/
+@theme {
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --color-zinc-50: #fafafc;
+  --color-zinc-100: #f5f5f7;
+  --color-zinc-200: #e8e8ed;
+  --color-zinc-300: #d2d2d7;
+  --color-zinc-400: #86868b;
+  --color-zinc-500: #6e6e73;
+  --color-zinc-600: #515154;
+  --color-zinc-700: #424245;
+  --color-zinc-800: #2c2c2e;
+  --color-zinc-900: #1d1d1f;
+  --color-zinc-950: #0a0a0b;
+
+  --color-action: #0066cc;
+  --color-action-focus: #0071e3;
+  --color-action-on-dark: #2997ff;
+
+  /* Warna status mengikuti palet sistem Apple */
+  --color-emerald-400: #30d158;
+  --color-emerald-500: #34c759;
+  --color-emerald-600: #248a3d;
+  --color-red-400: #ff6961;
+  --color-red-500: #ff3b30;
+  --color-red-600: #d70015;
+  --color-amber-400: #ffb340;
+  --color-amber-500: #ff9f0a;
+  --color-amber-600: #b25000;
+
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+}
+
+/* Di mode gelap teks redup harus tetap terbaca di atas #1d1d1f. */
+.dark {
+  --color-zinc-400: #98989d;
+  --color-zinc-500: #a1a1a6;
+}
+
+@keyframes hanz-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #e8e8ed;
+}
+
+.dark .skeleton-shimmer {
+  background-color: #2c2c2e;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+  animation: hanz-shimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+}
+
+/* Tombol utama: pil biru Apple. Satu-satunya tempat warna aksen dipakai sebagai isi. */
+.btn-primary {
+  background-color: var(--color-action);
+  color: #fff;
+  border-radius: 9999px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-action-focus);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-zinc-300);
+  color: var(--color-zinc-500);
+}
+
+.dark .btn-primary:disabled {
+  background-color: var(--color-zinc-800);
+  color: var(--color-zinc-500);
+}
+
+/* Field form dipakai ulang di login dan modal. */
+.field-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--color-zinc-300);
+  background-color: #fff;
+  color: var(--color-zinc-900);
+  font-size: 17px;
+  letter-spacing: -0.374px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-input::placeholder {
+  color: var(--color-zinc-500);
+}
+
+.field-input:hover {
+  border-color: var(--color-zinc-400);
+}
+
+.field-input:focus-visible {
+  outline: none;
+  border-color: var(--color-action-focus);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.28);
+}
+
+.dark .field-input {
+  background-color: #1d1d1f;
+  border-color: #3a3a3c;
+  color: #f5f5f7;
+}
+
+.dark .field-input:hover {
+  border-color: #5a5a5e;
+}
+
+.dark .field-input:focus-visible {
+  border-color: var(--color-action-on-dark);
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.35);
+}
+
+.hanz-swal-popup {
+  border-radius: 18px !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: none !important;
+}
+
+.dark .hanz-swal-popup {
+  background: #1d1d1f !important;
+  color: #f5f5f7 !important;
+  border-color: #3a3a3c !important;
+}
+
+.hanz-swal-title {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.hanz-swal-html {
+  font-size: 0.85rem !important;
+  line-height: 1.45 !important;
+  color: #515154 !important;
+}
+
+.dark .hanz-swal-html {
+  color: #a1a1a6 !important;
+}
+
+.hanz-swal-toast {
+  border-radius: 14px !important;
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: none !important;
+  padding: 0.7rem 1rem !important;
+  max-width: 360px !important;
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.hanz-swal-toast .hanz-swal-title {
+  font-size: 0.875rem !important;
+}
+
+.hanz-swal-toast .hanz-swal-html {
+  font-size: 0.78rem !important;
+  margin-top: 0.15rem !important;
+}
+
+.dark .hanz-swal-toast {
+  background: rgba(39, 39, 41, 0.9) !important;
+  color: #f5f5f7 !important;
+  border-color: #3a3a3c !important;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    letter-spacing: -0.01em;
+  }
+
+  /* Satu aturan untuk semua kontrol yang bisa diklik. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-action-focus);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-action-on-dark);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 120, 128, 0.32);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 120, 128, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Grup field di halaman login: ring fokus ada di pembungkus, bukan di tiap input. */
+.auth-group:focus-within {
+  outline: 2px solid var(--color-action-focus);
+  outline-offset: 2px;
+}
+
+.dark .auth-group:focus-within {
+  outline-color: var(--color-action-on-dark);
+}
